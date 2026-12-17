@@ -16,7 +16,16 @@
 agent-constructor/
   backend/   FastAPI, SQLAlchemy, PostgreSQL, движок выполнения
   frontend/  React + TypeScript + Vite + React Flow
+  docs/      схема архитектуры, скриншоты интерфейса, пояснительная записка
 ```
+
+## Документация
+
+- `docs/images/architecture.png` — схема архитектуры приложения.
+- `docs/images/agents.png` — библиотека агентов.
+- `docs/images/constructor.png` — конструктор цепочек с ветвлением.
+- `docs/images/results.png` — результаты выполнения цепочки.
+- `docs/Курсовой_проект_Илюхин_Агентный_конструктор.docx` — пояснительная записка курсового проекта.
 
 ## Запуск
 
