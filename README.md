@@ -44,6 +44,14 @@ agent-constructor/
 
 ## Запуск
 
+Быстрый запуск backend и frontend в отдельных окнах:
+
+```powershell
+.\start.bat
+```
+
+Скрипт сам создаст `.venv` и установит `node_modules`, если их нет, запустит FastAPI и Vite и откроет `http://localhost:5173`.
+
 ### 1. PostgreSQL
 
 Создайте базу данных:
