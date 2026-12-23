@@ -1,8 +1,7 @@
 import type {
   Agent,
   AgentForm,
-  FlowEdge,
-  FlowNode,
+  Graph,
   RunResult,
   Uploaded,
   Workflow,
@@ -54,9 +53,9 @@ export const api = {
 
   listWorkflows: () => request<WorkflowSummary[]>('/api/workflows'),
   getWorkflow: (id: number) => request<Workflow>(`/api/workflows/${id}`),
-  createWorkflow: (name: string, graph: { nodes: FlowNode[]; edges: FlowEdge[] }) =>
+  createWorkflow: (name: string, graph: Graph) =>
     request<Workflow>('/api/workflows', jsonRequest('POST', { name, graph })),
-  updateWorkflow: (id: number, name: string, graph: { nodes: FlowNode[]; edges: FlowEdge[] }) =>
+  updateWorkflow: (id: number, name: string, graph: Graph) =>
     request<Workflow>(`/api/workflows/${id}`, jsonRequest('PUT', { name, graph })),
 
   uploadFile: (file: File) => {
@@ -64,6 +63,6 @@ export const api = {
     body.append('file', file)
     return request<Uploaded>('/api/files', { method: 'POST', body })
   },
-  run: (graph: { nodes: FlowNode[]; edges: FlowEdge[] }, prompt: string, fileIds: string[]) =>
+  run: (graph: Graph, prompt: string, fileIds: string[]) =>
     request<RunResult>('/api/run', jsonRequest('POST', { graph, prompt, file_ids: fileIds })),
 }

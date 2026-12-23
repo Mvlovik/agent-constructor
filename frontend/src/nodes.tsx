@@ -1,7 +1,7 @@
-import { Handle, Position, type Node, type NodeProps } from '@xyflow/react'
-import type { NodeData } from './types'
+import { Handle, Position, type NodeProps } from '@xyflow/react'
+import type { FlowNode } from './types'
 
-type FlowNodeProps = NodeProps<Node<NodeData>>
+type FlowNodeProps = NodeProps<FlowNode>
 
 function InputNode() {
   return (

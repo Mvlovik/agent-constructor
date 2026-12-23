@@ -2,6 +2,7 @@ import type { Edge, Node } from '@xyflow/react'
 
 export type Provider = 'deepseek' | 'gemini'
 export type ConditionMode = 'contains' | 'not_contains' | 'regex'
+export type FlowNodeType = 'input' | 'agent' | 'condition' | 'merge' | 'output'
 
 export interface Agent {
   id: number
@@ -39,8 +40,13 @@ export interface NodeData {
   [key: string]: unknown
 }
 
-export type FlowNode = Node<NodeData>
+export type FlowNode = Node<NodeData, FlowNodeType>
 export type FlowEdge = Edge
+
+export interface Graph {
+  nodes: FlowNode[]
+  edges: FlowEdge[]
+}
 
 export interface WorkflowSummary {
   id: number
@@ -50,7 +56,7 @@ export interface WorkflowSummary {
 export interface Workflow {
   id: number
   name: string
-  graph: { nodes: FlowNode[]; edges: FlowEdge[] }
+  graph: Graph
 }
 
 export interface Uploaded {
